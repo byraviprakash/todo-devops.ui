@@ -1,0 +1,54 @@
+.scroll {
+  position: relative;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  padding: 0.625rem 1.25rem;
+  border-top: 1px solid var(--border);
+  text-align: left;
+}
+
+th {
+  background: var(--surface-muted);
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+.id {
+  width: 4rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.title {
+  min-width: 12rem;
+  overflow-wrap: anywhere;
+}
+
+.created,
+.actions {
+  white-space: nowrap;
+}
+
+.actions {
+  width: 1%;
+  text-align: right;
+}
+
+.editing {
+  background: var(--accent-soft);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}

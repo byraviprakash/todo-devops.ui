@@ -1,0 +1,73 @@
+<header class="page-header">
+  <h1>Todo list</h1>
+  <p>Add, edit and complete your todos.</p>
+</header>
+
+<div class="notice" role="status">
+  @if (notice(); as current) {
+    <p
+      class="alert"
+      [class.alert-success]="current.kind === 'success'"
+      [class.alert-error]="current.kind === 'error'"
+    >
+      {{ current.text }}
+    </p>
+  }
+</div>
+
+<div class="layout">
+  <app-todo-form
+    [todo]="editing()"
+    [saving]="saving()"
+    (saved)="save($event)"
+    (cancelled)="editing.set(null)"
+  />
+
+  <section class="card" aria-labelledby="list-heading">
+    <div class="toolbar">
+      <h2 id="list-heading">Todos</h2>
+      <div class="filters" role="group" aria-label="Filter by status">
+        @for (option of filters; track option.value) {
+          <button
+            type="button"
+            [attr.aria-pressed]="filter() === option.value"
+            (click)="filter.set(option.value)"
+          >
+            {{ option.label }}
+          </button>
+        }
+      </div>
+    </div>
+
+    @if (loading()) {
+      <p class="empty" role="status">Loading todos…</p>
+    } @else if (loadError()) {
+      <div class="load-error">
+        <div class="alert alert-error" role="alert">
+          {{ loadError() }}
+          <button type="button" class="btn btn-secondary" (click)="load()">Try again</button>
+        </div>
+      </div>
+    } @else if (visibleTodos().length) {
+      <app-todo-table
+        [todos]="visibleTodos()"
+        [editingId]="editing()?.id ?? null"
+        [busy]="saving()"
+        (edit)="startEdit($event)"
+        (remove)="pendingDelete.set($event); confirmDelete.open()"
+      />
+    } @else {
+      <p class="empty">
+        {{ todos().length ? 'No todos match this filter.' : 'No todos yet. Add your first one.' }}
+      </p>
+    }
+  </section>
+</div>
+
+<app-confirm-dialog
+  #confirmDelete
+  heading="Delete this todo?"
+  [message]="'“' + (pendingDelete()?.title ?? '') + '” will be permanently deleted.'"
+  confirmLabel="Delete"
+  (confirmed)="delete()"
+/>

@@ -1,0 +1,53 @@
+<form class="card" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <h2>{{ todo() ? 'Edit todo' : 'Add a todo' }}</h2>
+
+  @if (todo(); as existing) {
+    <dl>
+      <div>
+        <dt>ID</dt>
+        <dd>{{ existing.id }}</dd>
+      </div>
+      <div>
+        <dt>Created</dt>
+        <dd>{{ existing.createdAtUtc | date: 'medium' }}</dd>
+      </div>
+    </dl>
+  }
+
+  <div class="field">
+    <label for="title">Title</label>
+    <input
+      #titleInput
+      id="title"
+      type="text"
+      formControlName="title"
+      autocomplete="off"
+      [attr.aria-invalid]="!!titleError()"
+      [attr.aria-describedby]="titleError() ? 'title-error' : null"
+    />
+    @if (titleError(); as message) {
+      <p class="field-error" id="title-error">{{ message }}</p>
+    }
+  </div>
+
+  <label class="checkbox">
+    <input type="checkbox" formControlName="isCompleted" />
+    Completed
+  </label>
+
+  <div class="actions">
+    <button type="submit" class="btn btn-primary" [disabled]="saving()">
+      {{ saving() ? 'Saving…' : todo() ? 'Save changes' : 'Add todo' }}
+    </button>
+    @if (todo()) {
+      <button
+        type="button"
+        class="btn btn-secondary"
+        [disabled]="saving()"
+        (click)="cancelled.emit()"
+      >
+        Cancel
+      </button>
+    }
+  </div>
+</form>

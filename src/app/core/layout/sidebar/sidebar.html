@@ -1,0 +1,48 @@
+<div class="brand">Todo DevOps</div>
+
+<nav aria-label="Main">
+  <ul>
+    @for (item of items; track item.label) {
+      <li>
+        @if (item.children) {
+          <button
+            type="button"
+            class="entry"
+            [attr.aria-expanded]="isExpanded(item.label)"
+            [attr.aria-controls]="'submenu-' + $index"
+            (click)="toggle(item.label)"
+          >
+            <app-icon [name]="item.icon" />
+            <span>{{ item.label }}</span>
+            <app-icon class="chevron" name="chevron" />
+          </button>
+          <ul class="submenu" [id]="'submenu-' + $index" [hidden]="!isExpanded(item.label)">
+            @for (child of item.children; track child.route) {
+              <li>
+                <a
+                  class="entry"
+                  [routerLink]="child.route"
+                  routerLinkActive="active"
+                  ariaCurrentWhenActive="page"
+                  (click)="navigated.emit()"
+                  >{{ child.label }}</a
+                >
+              </li>
+            }
+          </ul>
+        } @else {
+          <a
+            class="entry"
+            [routerLink]="item.route"
+            routerLinkActive="active"
+            ariaCurrentWhenActive="page"
+            (click)="navigated.emit()"
+          >
+            <app-icon [name]="item.icon" />
+            <span>{{ item.label }}</span>
+          </a>
+        }
+      </li>
+    }
+  </ul>
+</nav>

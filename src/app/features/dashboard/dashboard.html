@@ -1,0 +1,52 @@
+<header class="page-header">
+  <h1>Dashboard</h1>
+  <p>Where your todos stand right now.</p>
+</header>
+
+@if (loading()) {
+  <p class="card empty" role="status">Loading dashboard…</p>
+} @else if (error()) {
+  <div class="alert alert-error" role="alert">
+    {{ error() }}
+    <button type="button" class="btn btn-secondary" (click)="load()">Try again</button>
+  </div>
+} @else {
+  <dl class="stats">
+    <div class="card">
+      <dt>Total</dt>
+      <dd>{{ stats().total }}</dd>
+    </div>
+    <div class="card">
+      <dt>Open</dt>
+      <dd>{{ stats().open }}</dd>
+    </div>
+    <div class="card">
+      <dt>Completed</dt>
+      <dd>{{ stats().completed }}</dd>
+      @if (stats().total) {
+        <dd class="progress">
+          <span class="track" aria-hidden="true">
+            <span class="fill" [style.width.%]="percentDone()"></span>
+          </span>
+          {{ percentDone() }}% of all todos
+        </dd>
+      }
+    </div>
+  </dl>
+
+  <section class="card" aria-labelledby="next-heading">
+    <div class="section-header">
+      <h2 id="next-heading">Open todos</h2>
+      <a routerLink="/todos">Go to todo list</a>
+    </div>
+    @if (nextUp().length) {
+      <ul>
+        @for (todo of nextUp(); track todo.id) {
+          <li>{{ todo.title }}</li>
+        }
+      </ul>
+    } @else {
+      <p class="empty">{{ stats().total ? 'Everything is completed.' : 'No todos yet.' }}</p>
+    }
+  </section>
+}

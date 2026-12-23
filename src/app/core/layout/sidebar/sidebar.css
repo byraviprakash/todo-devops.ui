@@ -1,0 +1,77 @@
+:host {
+  display: block;
+  padding: 0 0.75rem 1rem;
+  background: var(--nav-bg);
+  color: var(--nav-text);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  height: var(--topbar-height);
+  padding: 0 0.75rem;
+  margin-bottom: 0.75rem;
+  color: #fff;
+  font-size: 1.125rem;
+  font-weight: 650;
+}
+
+ul {
+  display: grid;
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.submenu {
+  margin: 0.25rem 0 0 1.375rem;
+  padding-left: 0.75rem;
+  border-left: 1px solid var(--nav-border);
+}
+
+.submenu[hidden] {
+  display: none;
+}
+
+.entry {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 0;
+  border-radius: var(--radius);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.entry:hover {
+  background: var(--nav-hover);
+  color: #fff;
+}
+
+.entry:focus-visible {
+  outline-color: #fff;
+  outline-offset: -2px;
+}
+
+.entry.active {
+  background: var(--nav-active);
+  color: #fff;
+  font-weight: 600;
+}
+
+.chevron {
+  margin-left: auto;
+  transition: transform 150ms ease;
+}
+
+[aria-expanded='true'] .chevron {
+  transform: rotate(90deg);
+}

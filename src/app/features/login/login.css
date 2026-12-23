@@ -1,0 +1,37 @@
+:host {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 1rem;
+  background: var(--nav-bg);
+}
+
+main {
+  width: min(25rem, 100%);
+  padding: 2.25rem 2rem;
+  box-shadow: var(--shadow-lg);
+}
+
+.brand {
+  margin: 0 0 1.5rem;
+  color: var(--accent);
+  font-weight: 650;
+}
+
+form {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 1.5rem;
+}
+
+[role='alert']:empty {
+  display: none;
+}
+
+.alert {
+  margin: 0;
+}
+
+.btn {
+  min-height: 2.75rem;
+}

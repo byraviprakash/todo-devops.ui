@@ -1,0 +1,31 @@
+<app-sidebar id="main-menu" [class.open]="menuOpen()" (navigated)="closeMenu()" />
+
+@if (menuOpen()) {
+  <div class="scrim" (click)="closeMenu()"></div>
+}
+
+<div class="page">
+  <header>
+    <button
+      type="button"
+      class="btn-icon menu-toggle"
+      aria-label="Menu"
+      aria-controls="main-menu"
+      [attr.aria-expanded]="menuOpen()"
+      (click)="toggleMenu()"
+    >
+      <app-icon name="menu" />
+    </button>
+    <span class="user"
+      >Signed in as <strong>{{ username() }}</strong></span
+    >
+    <button type="button" class="btn btn-secondary" (click)="signOut()">
+      <app-icon name="logout" />
+      Sign out
+    </button>
+  </header>
+
+  <main>
+    <router-outlet />
+  </main>
+</div>

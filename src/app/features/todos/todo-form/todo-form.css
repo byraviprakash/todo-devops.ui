@@ -1,0 +1,33 @@
+form {
+  display: grid;
+  gap: 1.125rem;
+  padding: 1.25rem;
+}
+
+dl {
+  display: flex;
+  gap: 2rem;
+  margin: 0;
+}
+
+dt {
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+}
+
+dd {
+  margin: 0;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  width: fit-content;
+  cursor: pointer;
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+}

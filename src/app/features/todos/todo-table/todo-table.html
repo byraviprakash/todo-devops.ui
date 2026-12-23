@@ -1,0 +1,49 @@
+<div class="scroll">
+  <table>
+    <thead>
+      <tr>
+        <th scope="col" class="id">ID</th>
+        <th scope="col">Title</th>
+        <th scope="col">Status</th>
+        <th scope="col">Created</th>
+        <th scope="col"><span class="visually-hidden">Actions</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (todo of todos(); track todo.id) {
+        <tr [class.editing]="todo.id === editingId()">
+          <td class="id">{{ todo.id }}</td>
+          <td class="title">{{ todo.title }}</td>
+          <td>
+            <span class="badge" [class.badge-done]="todo.isCompleted">
+              {{ todo.isCompleted ? 'Completed' : 'Open' }}
+            </span>
+          </td>
+          <td class="created">{{ todo.createdAtUtc | date: 'mediumDate' }}</td>
+          <td class="actions">
+            <button
+              type="button"
+              class="btn-icon"
+              title="Edit"
+              [attr.aria-label]="'Edit ' + todo.title"
+              [disabled]="busy() || todo.id === editingId()"
+              (click)="edit.emit(todo)"
+            >
+              <app-icon name="edit" />
+            </button>
+            <button
+              type="button"
+              class="btn-icon"
+              title="Delete"
+              [attr.aria-label]="'Delete ' + todo.title"
+              [disabled]="busy() || todo.id === editingId()"
+              (click)="remove.emit(todo)"
+            >
+              <app-icon name="delete" />
+            </button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
