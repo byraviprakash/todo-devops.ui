@@ -58,7 +58,7 @@ docker run --rm -p 8080:8080 -e API_UPSTREAM=host.docker.internal:5246 todo-devo
 ```
 
 Open `http://localhost:8080`. `API_UPSTREAM` is `host:port` without `http://`, and defaults to the Kubernetes
-Service, `todo-devops-aspnet:80`. The host name must resolve when the container starts, or nginx exits.
+Service, `todo-devops-aspnet-service:80`. The host name must resolve when the container starts, or nginx exits.
 
 ## Security
 

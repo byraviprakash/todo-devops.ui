@@ -13,7 +13,7 @@ RUN npm run build
 FROM nginxinc/nginx-unprivileged:stable-alpine AS final
 
 # host:port of the ToDo API. The default is its Kubernetes Service name.
-ENV API_UPSTREAM=todo-devops-aspnet:80
+ENV API_UPSTREAM=todo-devops-aspnet-api-service:80
 
 # The base image fills in ${API_UPSTREAM} when the container starts
 COPY nginx.conf /etc/nginx/templates/default.conf.template
